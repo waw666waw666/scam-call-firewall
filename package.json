@@ -6,7 +6,8 @@
   "license": "MIT",
   "scripts": {
     "start": "node server.mjs",
-    "test": "node test.mjs && node test-server.mjs"
+    "test": "node test.mjs && node test-server.mjs",
+    "demo": "node demo.mjs"
   },
   "engines": {
     "node": ">=18"
