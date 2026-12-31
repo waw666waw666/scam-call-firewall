@@ -134,4 +134,12 @@ r=assess("Mom it's me, send money by wire from my new number and do not call my 
 assert.ok(r.signals.some(x=>x.id==='voice-clone-family'));
 r=assess('Hi mom, dinner is at six on Sunday, call me when you arrive.');
 assert.ok(!r.signals.some(x=>x.id==='voice-clone-family'));
-console.log('65/65 passed');
+r=assess('Buy gold bars with your savings and hand them to our courier for safekeeping');
+assert.ok(r.signals.some(x=>x.id==='gold-courier'));
+r=assess('Your gold necklace repair is ready for pickup at the jeweler on Friday.');
+assert.ok(!r.signals.some(x=>x.id==='gold-courier'));
+r=assess('We are holding your furniture, wire cash to the moving company before we release the shipment');
+assert.ok(r.signals.some(x=>x.id==='moving-company-hostage'));
+r=assess('Your moving company estimate and delivery window are confirmed for Saturday.');
+assert.ok(!r.signals.some(x=>x.id==='moving-company-hostage'));
+console.log('69/69 passed');
