@@ -25,6 +25,8 @@ const RULES = [
  {id:'debt-collection-threat', w:30, re:/\b(debt collector|collection agency|you owe|outstanding debt).{0,70}(lawsuit|sue|garnish|arrest|jail).{0,50}(today|now|immediately|unless you pay)\b|\bpay.{0,30}(debt|balance).{0,40}(gift card|crypto|wire)\b.{0,30}(today|now)\b/i, label:'Fake debt-collection lawsuit/garnishment threat'},
  {id:'romance-emergency', w:30, re:/\b(my love|darling|sweetheart|fianc[eé]e?)\b.{0,70}(send|wire|transfer).{0,40}(money|crypto|gift cards?|customs|hospital|military|leave)\b|\b(customs|hospital|military).{0,50}(send|wire).{0,40}(money|fee|gift cards?)\b.{0,40}(my love|darling|please trust me)\b/i, label:'Romance / stranded-partner money story'},
  {id:'student-loan-fee', w:30, re:/\b(student loans?|loan forgiveness|forgiveness program)\b.{0,70}(fee|pay|processing|enrollment|gift card|wire)\b|\bpay.{0,30}(processing|enrollment) fee.{0,50}(student loan|forgiveness)\b/i, label:'Student-loan forgiveness fee story'},
+ {id:'home-repair-deposit', w:30, re:/\b(roof|driveway|home repair|contractor|solar|pest control)\b.{0,70}\b(deposit|pay upfront|wire|cash today|gift card)\b|\bpay.{0,30}(deposit|upfront).{0,50}(roof|contractor|repair|materials)\b/i, label:'Home-repair contractor deposit story'},
+ {id:'pet-recovery-fee', w:30, re:/\b(found your (dog|cat|pet)|lost (dog|cat|pet))\b.{0,70}\b(send|wire|pay|fee|gift card|reward)\b|\b(pet|dog|cat).{0,50}(return|release|vet bill).{0,50}(pay|wire|gift card)\b/i, label:'Lost-pet recovery fee story'},
 ];
 function codeAskText(t){
   // Drop pure safety-warning clauses ("we will never ask for your code",
