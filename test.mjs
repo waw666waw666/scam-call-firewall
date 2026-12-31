@@ -70,4 +70,12 @@ r=assess('This is a debt collector, pay your outstanding debt by gift card today
 assert.ok(r.signals.some(x=>x.id==='debt-collection-threat'));
 r=assess('Your statement balance is due next week, pay in the app or by mail.');
 assert.ok(!r.signals.some(x=>x.id==='debt-collection-threat'));
-console.log('33/33 passed');
+r=assess('My love, I am stuck in hospital abroad, wire money for customs so I can come home');
+assert.ok(r.signals.some(x=>x.id==='romance-emergency'));
+r=assess('Happy anniversary darling, dinner is booked for Friday evening.');
+assert.ok(!r.signals.some(x=>x.id==='romance-emergency'));
+r=assess('Your student loan forgiveness is approved, pay the processing fee by gift card today');
+assert.ok(r.signals.some(x=>x.id==='student-loan-fee'));
+r=assess('Your student loan statement is ready, no payment is due this month.');
+assert.ok(!r.signals.some(x=>x.id==='student-loan-fee'));
+console.log('37/37 passed');
