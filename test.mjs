@@ -78,4 +78,12 @@ r=assess('Your student loan forgiveness is approved, pay the processing fee by g
 assert.ok(r.signals.some(x=>x.id==='student-loan-fee'));
 r=assess('Your student loan statement is ready, no payment is due this month.');
 assert.ok(!r.signals.some(x=>x.id==='student-loan-fee'));
-console.log('37/37 passed');
+r=assess('Your roof repair contractor needs a deposit wired today to buy materials');
+assert.ok(r.signals.some(x=>x.id==='home-repair-deposit'));
+r=assess('Your contractor invoice for the completed roof repair is in your email.');
+assert.ok(!r.signals.some(x=>x.id==='home-repair-deposit'));
+r=assess('We found your dog, wire the reward fee by gift card and we will return him');
+assert.ok(r.signals.some(x=>x.id==='pet-recovery-fee'));
+r=assess('The shelter found your cat, please bring photo ID to pick her up tomorrow.');
+assert.ok(!r.signals.some(x=>x.id==='pet-recovery-fee'));
+console.log('41/41 passed');
