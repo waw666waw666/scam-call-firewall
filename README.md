@@ -23,6 +23,8 @@ advice — hang up and call the organisation back on its official number.
 ```bash
 node server.mjs          # PORT env, default 8787
 npm test                 # risk tests 10/10, server tests 4/4
+node demo.mjs            # offline demo: scam script HIGH, library call LOW
+node demo.mjs "<caller statement>"   # score any statement
 ```
 
 Point a Twilio number's voice webhook at `POST /voice` on your deployment.
