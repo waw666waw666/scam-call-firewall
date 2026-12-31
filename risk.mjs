@@ -23,6 +23,8 @@ const RULES = [
  {id:'rental-deposit', w:30, re:/\b(rental|apartment|lease).{0,60}(deposit|first month).{0,50}(wire|zelle|gift card|crypto|before (you )?(see|tour|view))\b|\b(send|wire).{0,30}deposit.{0,40}(hold|secure) (the )?(apartment|rental|unit)\b/i, label:'Rental deposit before viewing story'},
  {id:'refund-overpay', w:30, re:/\b(refund|reimbursement).{0,50}(overpaid|too much|extra|mistake).{0,60}(return|send back|wire|gift card)\b|\b(amazon|subscription).{0,40}refund.{0,50}(gift card|wire|bank details)\b/i, label:'Refund overpayment / return-the-difference story'},
  {id:'debt-collection-threat', w:30, re:/\b(debt collector|collection agency|you owe|outstanding debt).{0,70}(lawsuit|sue|garnish|arrest|jail).{0,50}(today|now|immediately|unless you pay)\b|\bpay.{0,30}(debt|balance).{0,40}(gift card|crypto|wire)\b.{0,30}(today|now)\b/i, label:'Fake debt-collection lawsuit/garnishment threat'},
+ {id:'romance-emergency', w:30, re:/\b(my love|darling|sweetheart|fianc[eé]e?)\b.{0,70}(send|wire|transfer).{0,40}(money|crypto|gift cards?|customs|hospital|military|leave)\b|\b(customs|hospital|military).{0,50}(send|wire).{0,40}(money|fee|gift cards?)\b.{0,40}(my love|darling|please trust me)\b/i, label:'Romance / stranded-partner money story'},
+ {id:'student-loan-fee', w:30, re:/\b(student loans?|loan forgiveness|forgiveness program)\b.{0,70}(fee|pay|processing|enrollment|gift card|wire)\b|\bpay.{0,30}(processing|enrollment) fee.{0,50}(student loan|forgiveness)\b/i, label:'Student-loan forgiveness fee story'},
 ];
 function codeAskText(t){
   // Drop pure safety-warning clauses ("we will never ask for your code",
