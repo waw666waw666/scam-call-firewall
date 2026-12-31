@@ -23,4 +23,13 @@ r=assess('Your package is held at customs, buy gift cards to pay the fee right n
 assert.equal(r.verdict,'HIGH');
 r=assess('This is your bank, move your money to a safe account we opened for you');
 assert.equal(r.verdict,'HIGH'); assert.ok(r.signals.some(x=>x.id==='safe-account'));
-console.log('10/10 passed');
+// New scam families + evidence snippets.
+r=assess('This is Microsoft support, your computer is infected, install AnyDesk right now');
+assert.equal(r.verdict,'HIGH'); assert.ok(r.signals.some(x=>x.id==='tech-support'));
+r=assess('Your electric service will disconnect within 1 hour unless you pay by gift card');
+assert.equal(r.verdict,'HIGH'); assert.ok(r.signals.some(x=>x.id==='utility-shutoff'));
+r=assess('Grandma, I was arrested, I need bail money and do not tell mom');
+assert.ok(r.signals.some(x=>x.id==='family-emergency'));
+r=assess('This is your bank, read me the one-time code');
+assert.ok(r.signals.every(x=>typeof x.evidence==='string'&&x.evidence.length>0));
+console.log('14/14 passed');
