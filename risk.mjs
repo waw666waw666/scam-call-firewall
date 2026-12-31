@@ -27,6 +27,8 @@ const RULES = [
  {id:'student-loan-fee', w:30, re:/\b(student loans?|loan forgiveness|forgiveness program)\b.{0,70}(fee|pay|processing|enrollment|gift card|wire)\b|\bpay.{0,30}(processing|enrollment) fee.{0,50}(student loan|forgiveness)\b/i, label:'Student-loan forgiveness fee story'},
  {id:'home-repair-deposit', w:30, re:/\b(roof|driveway|home repair|contractor|solar|pest control)\b.{0,70}\b(deposit|pay upfront|wire|cash today|gift card)\b|\bpay.{0,30}(deposit|upfront).{0,50}(roof|contractor|repair|materials)\b/i, label:'Home-repair contractor deposit story'},
  {id:'pet-recovery-fee', w:30, re:/\b(found your (dog|cat|pet)|lost (dog|cat|pet))\b.{0,70}\b(send|wire|pay|fee|gift card|reward)\b|\b(pet|dog|cat).{0,50}(return|release|vet bill).{0,50}(pay|wire|gift card)\b/i, label:'Lost-pet recovery fee story'},
+ {id:'jury-duty-fine', w:30, re:/\b(jury duty|jury summons|missed jury|failure to appear)\b.{0,70}\b(fine|pay|warrant|arrest|gift card|wire|prepaid)\b|\bpay\b.{0,30}\bfine\b.{0,50}\b(jury|court summons)\b/i, label:'Missed-jury-duty fine / warrant story'},
+ {id:'vehicle-warranty', w:30, re:/\b(vehicle|car|auto)\b.{0,30}\b(warranty|service contract)\b.{0,60}\b(expir\w*|extend|renew|final notice|pay|press)\b|\bfinal notice\b.{0,50}\b(warranty|service contract)\b/i, label:'Vehicle-warranty expiry robocall story'},
 ];
 function codeAskText(t){
   // Drop pure safety-warning clauses ("we will never ask for your code",
