@@ -86,4 +86,12 @@ r=assess('We found your dog, wire the reward fee by gift card and we will return
 assert.ok(r.signals.some(x=>x.id==='pet-recovery-fee'));
 r=assess('The shelter found your cat, please bring photo ID to pick her up tomorrow.');
 assert.ok(!r.signals.some(x=>x.id==='pet-recovery-fee'));
-console.log('41/41 passed');
+r=assess('You missed jury duty and must pay the fine by prepaid card today or a warrant will be issued');
+assert.ok(r.signals.some(x=>x.id==='jury-duty-fine'));
+r=assess('Your jury summons is for next Tuesday, bring photo ID to the courthouse.');
+assert.ok(!r.signals.some(x=>x.id==='jury-duty-fine'));
+r=assess('Final notice: your vehicle warranty is expiring, press one to extend your service contract and pay today');
+assert.ok(r.signals.some(x=>x.id==='vehicle-warranty'));
+r=assess('Your car service appointment is confirmed for Friday morning at the dealer.');
+assert.ok(!r.signals.some(x=>x.id==='vehicle-warranty'));
+console.log('45/45 passed');
