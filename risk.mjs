@@ -39,6 +39,8 @@ const RULES = [
  {id:'pig-butchering-mentor', w:30, re:/\b(trading mentor|investment group|vip (trading|investment)|signal group)\b.{0,70}\b(deposit|transfer|send|platform|app|withdraw)\b|\b(withdrawal|profit)\b.{0,50}\b(pay|deposit)\b.{0,30}\b(tax|fee|verification)\b.{0,50}\b(release|unlock|withdraw)\b/i, label:'Pig-butchering mentor / withdrawal-tax story'},
  {id:'immigration-bond', w:30, re:/\b(ice|immigration|deportation|visa status)\b.{0,70}\b(pay|bond|fee|gift cards?|wire|arrest|deported)\b|\bpay\b.{0,30}\b(bond|processing fee)\b.{0,50}\b(immigration|deportation|visa)\b/i, label:'Immigration/deportation bond-fee story'},
  {id:'voice-clone-family', w:30, re:/\b(it'?s me|mom|dad|grandma|grandpa)\b.{0,70}\b(send|wire|transfer)\b.{0,40}\b(money|gift cards?|crypto)\b.{0,50}\b(don'?t call|do not call|new number|secret)\b|\b(voice clone|cloned voice|ai voice)\b.{0,50}\b(send|wire|money)\b/i, label:'AI voice-clone family money story'},
+ {id:'gold-courier', w:35, re:/\b(buy|purchase|convert).{0,40}\b(gold bars?|gold coins?|cash)\b.{0,70}\b(courier|agent|officer|pick ?up|hand (it )?to|give (it )?to)\b|\b(courier|agent)\b.{0,50}\b(pick ?up|collect)\b.{0,40}\b(gold|cash|card|money)\b/i, label:'Buy gold/cash and hand it to a courier story'},
+ {id:'moving-company-hostage', w:30, re:/\b(moving company|movers?|relocation)\b.{0,70}\b(wire|zelle|gift cards?|cash|deposit)\b.{0,50}\b(before|release|deliver|hold)\b|\b(we (have|are holding)|holding) your (furniture|belongings|shipment)\b.{0,60}\b(pay|wire|cash)\b/i, label:'Moving-company deposit / held-belongings story'},
 ];
 function codeAskText(t){
   // Drop pure safety-warning clauses ("we will never ask for your code",
