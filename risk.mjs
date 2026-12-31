@@ -13,6 +13,10 @@ const RULES = [
  {id:'tech-support', w:30, re:/\b(microsoft|apple|windows) (support|security|technical)\b|\b(computer|device).{0,30}(infected|virus|hacked|compromised)\b/i, label:'Tech-support / infected-device story'},
  {id:'utility-shutoff', w:30, re:/\b(electric|power|gas|water|utility).{0,40}(disconnect|shut ?off|cut off|suspend).{0,30}(today|tonight|within|immediately|hour)/i, label:'Utility shutoff threat with deadline'},
  {id:'family-emergency', w:30, re:/\b(grandma|grandpa|mom|dad|son|daughter).{0,50}(jail|arrested|accident|hospital|bail)\b|\b(bail money|post bail)\b/i, label:'Family-emergency / bail story'},
+ {id:'investment-promise', w:30, re:/\b(guaranteed|risk[- ]free).{0,30}(returns?|profit|income)\b|\bdouble your (money|investment)\b|\bcrypto recovery\b.{0,40}\b(fee|pay|deposit)\b/i, label:'Guaranteed-return / crypto-recovery pitch'},
+ {id:'toll-fine', w:30, re:/\b(unpaid|outstanding|overdue).{0,30}\b(toll|ticket|fine|dmv)\b|\b(toll|dmv).{0,40}\b(pay|payment|penalty|license).{0,30}\b(today|now|immediately|link)\b/i, label:'Unpaid toll/ticket/DMV fine pressure'},
+ {id:'medicare-card', w:30, re:/\b(medicare|medicaid|health insurance).{0,50}(new card|card number|verify|confirm|update).{0,30}(number|details|information)?\b|\b(new medicare card)\b/i, label:'Medicare/health-card verification story'},
+ {id:'job-deposit', w:30, re:/\b(job|position|task|training).{0,50}(deposit|equipment fee|pay upfront|starter kit)\b|\b(cash|deposit) (the )?(check|cheque).{0,40}(send|wire|return) (back|the rest)\b/i, label:'Job/task deposit or fake-check story'},
 ];
 function codeAskText(t){
   // Drop pure safety-warning clauses ("we will never ask for your code",
