@@ -126,4 +126,12 @@ r=assess('Our VIP trading mentor group will guide you, deposit on the platform t
 assert.ok(r.signals.some(x=>x.id==='pig-butchering-mentor'));
 r=assess('Your brokerage withdrawal is complete and the funds are in your bank account.');
 assert.ok(!r.signals.some(x=>x.id==='pig-butchering-mentor'));
-console.log('61/61 passed');
+r=assess('This is immigration, pay the bond by gift card today or you will be deported');
+assert.ok(r.signals.some(x=>x.id==='immigration-bond'));
+r=assess('Your visa interview appointment is confirmed for next Monday, bring your passport.');
+assert.ok(!r.signals.some(x=>x.id==='immigration-bond'));
+r=assess("Mom it's me, send money by wire from my new number and do not call my old phone, keep it secret");
+assert.ok(r.signals.some(x=>x.id==='voice-clone-family'));
+r=assess('Hi mom, dinner is at six on Sunday, call me when you arrive.');
+assert.ok(!r.signals.some(x=>x.id==='voice-clone-family'));
+console.log('65/65 passed');
