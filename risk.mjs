@@ -37,6 +37,8 @@ const RULES = [
  {id:'timeshare-resale-fee', w:30, re:/\b(timeshare|vacation ownership)\b.{0,70}\b(buyer|sell|resale|exit)\b.{0,60}\b(fee|upfront|wire|deposit|gift card)\b|\bpay\b.{0,30}\b(upfront|closing) fee\b.{0,50}\b(timeshare|resale)\b/i, label:'Timeshare resale/exit upfront-fee story'},
  {id:'fake-subscription-renewal', w:30, re:/\b(geek squad|norton|mcafee|paypal|amazon prime)\b.{0,60}\b(renewal|renewed|subscription|invoice|charged|auto[- ]?renew)\b.{0,60}\b(call|refund|cancel|dispute)\b|\b(subscription|membership)\b.{0,40}\b(renewed|charged)\b.{0,50}\b(call (us|this number)|refund)\b/i, label:'Fake subscription-renewal invoice / refund call story'},
  {id:'pig-butchering-mentor', w:30, re:/\b(trading mentor|investment group|vip (trading|investment)|signal group)\b.{0,70}\b(deposit|transfer|send|platform|app|withdraw)\b|\b(withdrawal|profit)\b.{0,50}\b(pay|deposit)\b.{0,30}\b(tax|fee|verification)\b.{0,50}\b(release|unlock|withdraw)\b/i, label:'Pig-butchering mentor / withdrawal-tax story'},
+ {id:'immigration-bond', w:30, re:/\b(ice|immigration|deportation|visa status)\b.{0,70}\b(pay|bond|fee|gift cards?|wire|arrest|deported)\b|\bpay\b.{0,30}\b(bond|processing fee)\b.{0,50}\b(immigration|deportation|visa)\b/i, label:'Immigration/deportation bond-fee story'},
+ {id:'voice-clone-family', w:30, re:/\b(it'?s me|mom|dad|grandma|grandpa)\b.{0,70}\b(send|wire|transfer)\b.{0,40}\b(money|gift cards?|crypto)\b.{0,50}\b(don'?t call|do not call|new number|secret)\b|\b(voice clone|cloned voice|ai voice)\b.{0,50}\b(send|wire|money)\b/i, label:'AI voice-clone family money story'},
 ];
 function codeAskText(t){
   // Drop pure safety-warning clauses ("we will never ask for your code",
