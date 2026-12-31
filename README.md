@@ -8,7 +8,7 @@ advice — hang up and call the organisation back on its official number.
 
 ## How it works
 
-- `risk.mjs` — pure scoring core, 41 explainable rules. Every point of the
+- `risk.mjs` — pure scoring core, 43 explainable rules. Every point of the
   score is traceable to a named signal; there is no black-box model.
   Legitimate security warnings ("we will never ask for your one-time code")
   are explicitly not counted as code-asking.
