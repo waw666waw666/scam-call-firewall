@@ -14,6 +14,6 @@ for (const text of examples) {
   const r = assess(text);
   console.log(`Caller: "${text}"`);
   console.log(`Verdict: ${r.score}/100 ${r.verdict}`);
-  for (const s of r.signals) console.log(`  +${s.weight} ${s.label}`);
+  for (const s of r.signals) console.log(`  +${s.weight} ${s.label} — "${s.evidence}"`);
   console.log(`Advice: ${r.advice}\n`);
 }
