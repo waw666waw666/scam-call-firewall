@@ -33,6 +33,8 @@ const RULES = [
  {id:'invoice-redirection', w:30, re:/\b(invoice|payment|wire instructions?|bank account|remittance)\b.{0,60}\b(changed|updated|new account|redirect|different account)\b.{0,60}\b(wire|send|pay|transfer)\b|\b(updated|new) (wire|bank|payment) (instructions?|details|account)\b.{0,50}\b(invoice|pay|wire|send)\b/i, label:'Invoice / payment-redirection story'},
  {id:'qr-code-payment', w:30, re:/\b(scan|use) (the |this )?qr code\b.{0,60}\b(pay|payment|fine|fee|parking|toll|deposit)\b|\bqr code\b.{0,50}\b(pay|send money|deposit)\b.{0,40}\b(today|now|immediately)\b/i, label:'QR-code payment / fine story'},
  {id:'ebt-benefit-card', w:30, re:/\b(ebt|snap|food stamp|benefit card)\b.{0,60}\b(card number|pin|verify|confirm|replace|locked|frozen)\b|\b(replace|unlock|verify)\b.{0,40}\b(ebt|snap|benefit) card\b/i, label:'EBT/SNAP benefit-card verification story'},
+ {id:'government-grant-fee', w:30, re:/\b(government grant|federal grant|grant money)\b.{0,60}\b(fee|pay|processing|gift card|wire|bank details)\b|\bpay\b.{0,30}\b(processing|release) fee\b.{0,50}\b(grant|federal money)\b/i, label:'Government-grant fee story'},
+ {id:'timeshare-resale-fee', w:30, re:/\b(timeshare|vacation ownership)\b.{0,70}\b(buyer|sell|resale|exit)\b.{0,60}\b(fee|upfront|wire|deposit|gift card)\b|\bpay\b.{0,30}\b(upfront|closing) fee\b.{0,50}\b(timeshare|resale)\b/i, label:'Timeshare resale/exit upfront-fee story'},
 ];
 function codeAskText(t){
   // Drop pure safety-warning clauses ("we will never ask for your code",
