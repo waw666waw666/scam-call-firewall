@@ -31,6 +31,8 @@ const RULES = [
  {id:'vehicle-warranty', w:30, re:/\b(vehicle|car|auto)\b.{0,30}\b(warranty|service contract)\b.{0,60}\b(expir\w*|extend|renew|final notice|pay|press)\b|\bfinal notice\b.{0,50}\b(warranty|service contract)\b/i, label:'Vehicle-warranty expiry robocall story'},
  {id:'virtual-kidnapping', w:35, re:/\b(we have your|i have your|kidnapped|holding your)\b.{0,40}\b(son|daughter|child|husband|wife|mother|father)\b|\b(ransom)\b.{0,50}\b(wire|gift cards?|crypto|bitcoin|cash)\b/i, label:'Virtual-kidnapping / ransom story'},
  {id:'invoice-redirection', w:30, re:/\b(invoice|payment|wire instructions?|bank account|remittance)\b.{0,60}\b(changed|updated|new account|redirect|different account)\b.{0,60}\b(wire|send|pay|transfer)\b|\b(updated|new) (wire|bank|payment) (instructions?|details|account)\b.{0,50}\b(invoice|pay|wire|send)\b/i, label:'Invoice / payment-redirection story'},
+ {id:'qr-code-payment', w:30, re:/\b(scan|use) (the |this )?qr code\b.{0,60}\b(pay|payment|fine|fee|parking|toll|deposit)\b|\bqr code\b.{0,50}\b(pay|send money|deposit)\b.{0,40}\b(today|now|immediately)\b/i, label:'QR-code payment / fine story'},
+ {id:'ebt-benefit-card', w:30, re:/\b(ebt|snap|food stamp|benefit card)\b.{0,60}\b(card number|pin|verify|confirm|replace|locked|frozen)\b|\b(replace|unlock|verify)\b.{0,40}\b(ebt|snap|benefit) card\b/i, label:'EBT/SNAP benefit-card verification story'},
 ];
 function codeAskText(t){
   // Drop pure safety-warning clauses ("we will never ask for your code",
