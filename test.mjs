@@ -150,4 +150,12 @@ r=assess('Your scholarship is guaranteed, pay the processing fee by gift card to
 assert.ok(r.signals.some(x=>x.id==='scholarship-fee'));
 r=assess('Your scholarship application deadline and transcript checklist are in the student portal.');
 assert.ok(!r.signals.some(x=>x.id==='scholarship-fee'));
-console.log('73/73 passed');
+r=assess('Our debt settlement program can erase your credit card debt, pay the upfront enrollment fee today');
+assert.ok(r.signals.some(x=>x.id==='debt-settlement-fee'));
+r=assess('Your credit card statement and minimum payment date are in the banking app.');
+assert.ok(!r.signals.some(x=>x.id==='debt-settlement-fee'));
+r=assess('This is the airline, pay a rebooking fee by gift card to refund your cancelled flight');
+assert.ok(r.signals.some(x=>x.id==='travel-refund-fee'));
+r=assess('Your flight itinerary and hotel booking confirmation are in your email.');
+assert.ok(!r.signals.some(x=>x.id==='travel-refund-fee'));
+console.log('77/77 passed');
