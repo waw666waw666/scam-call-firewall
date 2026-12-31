@@ -110,4 +110,12 @@ r=assess('Your EBT benefit card is locked, confirm your card number and PIN to r
 assert.ok(r.signals.some(x=>x.id==='ebt-benefit-card'));
 r=assess('Your SNAP benefit balance and renewal date are in the official app.');
 assert.ok(!r.signals.some(x=>x.id==='ebt-benefit-card'));
-console.log('53/53 passed');
+r=assess('You qualify for a federal government grant, pay the processing fee by gift card to release it');
+assert.ok(r.signals.some(x=>x.id==='government-grant-fee'));
+r=assess('Your grant report deadline and budget summary are in the portal this week.');
+assert.ok(!r.signals.some(x=>x.id==='government-grant-fee'));
+r=assess('We have a buyer for your timeshare resale, wire the upfront closing fee today');
+assert.ok(r.signals.some(x=>x.id==='timeshare-resale-fee'));
+r=assess('Your timeshare maintenance statement and reservation dates are in your account.');
+assert.ok(!r.signals.some(x=>x.id==='timeshare-resale-fee'));
+console.log('57/57 passed');
