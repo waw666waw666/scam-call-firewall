@@ -8,7 +8,7 @@ advice — hang up and call the organisation back on its official number.
 
 ## How it works
 
-- `risk.mjs` — pure scoring core, 31 explainable rules. Every point of the
+- `risk.mjs` — pure scoring core, 33 explainable rules. Every point of the
   score is traceable to a named signal; there is no black-box model.
   Legitimate security warnings ("we will never ask for your one-time code")
   are explicitly not counted as code-asking.
@@ -22,7 +22,7 @@ advice — hang up and call the organisation back on its official number.
 
 ```bash
 node server.mjs          # PORT env, default 8787
-npm test                 # risk tests 49/49, server tests 4/4
+npm test                 # risk tests 53/53, server tests 4/4
 node demo.mjs            # offline demo: scam script HIGH, library call LOW
 node demo.mjs "<caller statement>"   # score any statement
 ```
