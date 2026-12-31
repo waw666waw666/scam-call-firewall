@@ -10,6 +10,9 @@ const RULES = [
  {id:'remote-access', w:35, re:/\b(anydesk|teamviewer|remote access|install.{0,20}app|screen share)\b/i, label:'Pushes remote-access install'},
  {id:'secrecy', w:25, re:/\b(don'?t tell|keep this (secret|between us)|do not hang up|stay on the line)\b/i, label:'Demands secrecy / staying on line'},
  {id:'callback-refusal', w:25, re:/\b(can'?t call back|no callback|this number only|do not call the number on your card)\b/i, label:'Blocks independent callback'},
+ {id:'tech-support', w:30, re:/\b(microsoft|apple|windows) (support|security|technical)\b|\b(computer|device).{0,30}(infected|virus|hacked|compromised)\b/i, label:'Tech-support / infected-device story'},
+ {id:'utility-shutoff', w:30, re:/\b(electric|power|gas|water|utility).{0,40}(disconnect|shut ?off|cut off|suspend).{0,30}(today|tonight|within|immediately|hour)/i, label:'Utility shutoff threat with deadline'},
+ {id:'family-emergency', w:30, re:/\b(grandma|grandpa|mom|dad|son|daughter).{0,50}(jail|arrested|accident|hospital|bail)\b|\b(bail money|post bail)\b/i, label:'Family-emergency / bail story'},
 ];
 function codeAskText(t){
   // Drop pure safety-warning clauses ("we will never ask for your code",
@@ -24,7 +27,10 @@ function codeAskText(t){
 }
 export function assess(transcript){
   const t=transcript||'';
-  const hits = RULES.filter(r=>r.re.test(r.id==='secret-code'?codeAskText(t):t));
+  const hits = RULES.flatMap(r=>{
+    const m=(r.id==='secret-code'?codeAskText(t):t).match(r.re);
+    return m?[{...r,evidence:m[0].slice(0,120)}]:[];
+  });
   const score = Math.min(100, hits.reduce((s,r)=>s+r.w,0));
   const verdict = score>=60?'HIGH':score>=30?'MEDIUM':'LOW';
   const advice = verdict==='HIGH'
@@ -32,5 +38,5 @@ export function assess(transcript){
     : verdict==='MEDIUM'
     ? 'Do not share codes or pay. End the call and verify via the official number/app before acting.'
     : 'No strong scam signals yet. Still never share one-time codes; verify independently if money is mentioned.';
-  return {score, verdict, signals:hits.map(h=>({id:h.id,label:h.label,weight:h.w})), advice};
+  return {score, verdict, signals:hits.map(h=>({id:h.id,label:h.label,weight:h.w,evidence:h.evidence})), advice};
 }
