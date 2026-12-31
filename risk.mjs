@@ -1,0 +1,36 @@
+// Scam-Call Firewall core: transcript -> risk score + verdict. Pure logic, no I/O.
+const RULES = [
+ {id:'impersonate-bank', w:30, re:/\b(bank|fraud department|card services)\b/i, label:'Claims to be bank/card services'},
+ {id:'impersonate-gov', w:30, re:/\b(irs|social security|police|warrant|arrest)\b/i, label:'Claims government/police authority'},
+ {id:'impersonate-delivery', w:20, re:/\b(package|parcel|delivery).{0,40}(held|fee|customs)\b/i, label:'Package-held fee story'},
+ {id:'urgency', w:20, re:/\b(immediately|right now|within \d+ (minutes|hours)|account will be (closed|frozen|suspended))\b/i, label:'Manufactured urgency / account threat'},
+ {id:'secret-code', w:40, re:/\b(one[- ]time codes?|verification codes?|otp|pin|passwords?)\b|\b(read|tell|give|send|enter)\b[^.!?]{0,20}\bcode\b|\bcode\b[^.!?]{0,30}\b(read|tell|give|send)\b/i, label:'Asks for code/PIN/password'},
+ {id:'payment-rail', w:35, re:/\b(gift cards?|bitcoin|crypto|wire transfer|zelle|venmo|cash app|bitcoin atm)\b/i, label:'Pushes gift-card/crypto/wire payment'},
+ {id:'safe-account', w:35, re:/\b(move|transfer|send).{0,30}(safe account|new account|protected account)\b|\bwithdraw.{0,20}cash\b.{0,30}\batm\b/i, label:'Move money to a so-called safe account / ATM cash'},
+ {id:'remote-access', w:35, re:/\b(anydesk|teamviewer|remote access|install.{0,20}app|screen share)\b/i, label:'Pushes remote-access install'},
+ {id:'secrecy', w:25, re:/\b(don'?t tell|keep this (secret|between us)|do not hang up|stay on the line)\b/i, label:'Demands secrecy / staying on line'},
+ {id:'callback-refusal', w:25, re:/\b(can'?t call back|no callback|this number only|do not call the number on your card)\b/i, label:'Blocks independent callback'},
+];
+function codeAskText(t){
+  // Drop pure safety-warning clauses ("we will never ask for your code",
+  // "do not share your PIN") so a legitimate fraud alert is not scored as
+  // asking for the code. A clause that also says read/tell/give it to me stays.
+  return t.split(/(?<=[.!?])\s+/).filter(sent=>{
+    const warning=/\b(never|will not|won't|do not|don't|no one)\b[^.!?]{0,40}\b(ask|share|request)\b/i.test(sent)
+      && /\b(codes?|pin|passwords?|otp)\b/i.test(sent);
+    const solicits=/\b(read|tell|give|send|enter)\b[^.!?]{0,20}\b(me|us|it|the code)\b/i.test(sent);
+    return !(warning && !solicits);
+  }).join(' ');
+}
+export function assess(transcript){
+  const t=transcript||'';
+  const hits = RULES.filter(r=>r.re.test(r.id==='secret-code'?codeAskText(t):t));
+  const score = Math.min(100, hits.reduce((s,r)=>s+r.w,0));
+  const verdict = score>=60?'HIGH':score>=30?'MEDIUM':'LOW';
+  const advice = verdict==='HIGH'
+    ? 'Hang up now. Call the official number on your card/statement yourself; never use a number the caller gave.'
+    : verdict==='MEDIUM'
+    ? 'Do not share codes or pay. End the call and verify via the official number/app before acting.'
+    : 'No strong scam signals yet. Still never share one-time codes; verify independently if money is mentioned.';
+  return {score, verdict, signals:hits.map(h=>({id:h.id,label:h.label,weight:h.w})), advice};
+}
