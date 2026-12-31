@@ -19,6 +19,8 @@ const RULES = [
  {id:'job-deposit', w:30, re:/\b(job|position|task|training).{0,50}(deposit|equipment fee|pay upfront|starter kit)\b|\b(cash|deposit) (the )?(check|cheque).{0,40}(send|wire|return) (back|the rest)\b/i, label:'Job/task deposit or fake-check story'},
  {id:'charity-pressure', w:30, re:/\b(charity|donation|relief fund|disaster relief).{0,60}(donate|give|pledge).{0,40}(today|now|immediately|gift card|wire|cash)\b|\b(donate|give).{0,30}(gift cards?|wire transfer|crypto)\b.{0,40}(charity|relief|victims)\b/i, label:'Charity/disaster-relief pressure to give now'},
  {id:'advance-fee-loan', w:30, re:/\b(loan|credit line|financing).{0,50}(approved|guaranteed).{0,60}(upfront|advance|processing|insurance) fee\b|\bpay.{0,30}(upfront|advance|processing) fee.{0,50}(loan|release the funds|get approved)\b/i, label:'Advance-fee loan story'},
+ {id:'prize-fee', w:30, re:/\b(won|winner|prize|sweepstakes|lottery).{0,60}(fee|tax|pay|deposit|gift card)\b|\b(claim your prize).{0,40}(pay|fee|card)\b/i, label:'Prize/sweepstakes fee-to-claim story'},
+ {id:'rental-deposit', w:30, re:/\b(rental|apartment|lease).{0,60}(deposit|first month).{0,50}(wire|zelle|gift card|crypto|before (you )?(see|tour|view))\b|\b(send|wire).{0,30}deposit.{0,40}(hold|secure) (the )?(apartment|rental|unit)\b/i, label:'Rental deposit before viewing story'},
 ];
 function codeAskText(t){
   // Drop pure safety-warning clauses ("we will never ask for your code",
