@@ -21,6 +21,8 @@ const RULES = [
  {id:'advance-fee-loan', w:30, re:/\b(loan|credit line|financing).{0,50}(approved|guaranteed).{0,60}(upfront|advance|processing|insurance) fee\b|\bpay.{0,30}(upfront|advance|processing) fee.{0,50}(loan|release the funds|get approved)\b/i, label:'Advance-fee loan story'},
  {id:'prize-fee', w:30, re:/\b(won|winner|prize|sweepstakes|lottery).{0,60}(fee|tax|pay|deposit|gift card)\b|\b(claim your prize).{0,40}(pay|fee|card)\b/i, label:'Prize/sweepstakes fee-to-claim story'},
  {id:'rental-deposit', w:30, re:/\b(rental|apartment|lease).{0,60}(deposit|first month).{0,50}(wire|zelle|gift card|crypto|before (you )?(see|tour|view))\b|\b(send|wire).{0,30}deposit.{0,40}(hold|secure) (the )?(apartment|rental|unit)\b/i, label:'Rental deposit before viewing story'},
+ {id:'refund-overpay', w:30, re:/\b(refund|reimbursement).{0,50}(overpaid|too much|extra|mistake).{0,60}(return|send back|wire|gift card)\b|\b(amazon|subscription).{0,40}refund.{0,50}(gift card|wire|bank details)\b/i, label:'Refund overpayment / return-the-difference story'},
+ {id:'debt-collection-threat', w:30, re:/\b(debt collector|collection agency|you owe|outstanding debt).{0,70}(lawsuit|sue|garnish|arrest|jail).{0,50}(today|now|immediately|unless you pay)\b|\bpay.{0,30}(debt|balance).{0,40}(gift card|crypto|wire)\b.{0,30}(today|now)\b/i, label:'Fake debt-collection lawsuit/garnishment threat'},
 ];
 function codeAskText(t){
   // Drop pure safety-warning clauses ("we will never ask for your code",
