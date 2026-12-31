@@ -142,4 +142,12 @@ r=assess('We are holding your furniture, wire cash to the moving company before 
 assert.ok(r.signals.some(x=>x.id==='moving-company-hostage'));
 r=assess('Your moving company estimate and delivery window are confirmed for Saturday.');
 assert.ok(!r.signals.some(x=>x.id==='moving-company-hostage'));
-console.log('69/69 passed');
+r=assess('This is the funeral home, wire the outstanding cremation bill today or the service is cancelled');
+assert.ok(r.signals.some(x=>x.id==='funeral-payment'));
+r=assess('The funeral home confirmed the service time and flowers for Saturday morning.');
+assert.ok(!r.signals.some(x=>x.id==='funeral-payment'));
+r=assess('Your scholarship is guaranteed, pay the processing fee by gift card today to claim it');
+assert.ok(r.signals.some(x=>x.id==='scholarship-fee'));
+r=assess('Your scholarship application deadline and transcript checklist are in the student portal.');
+assert.ok(!r.signals.some(x=>x.id==='scholarship-fee'));
+console.log('73/73 passed');
