@@ -62,4 +62,12 @@ r=assess('Send the rental deposit by wire today to hold the apartment before you
 assert.ok(r.signals.some(x=>x.id==='rental-deposit'));
 r=assess('Your lease renewal is ready to sign in the resident portal this week.');
 assert.ok(!r.signals.some(x=>x.id==='rental-deposit'));
-console.log('29/29 passed');
+r=assess('We overpaid your refund by mistake, wire back the extra amount today');
+assert.ok(r.signals.some(x=>x.id==='refund-overpay'));
+r=assess('Your refund of 20 dollars was issued to your original card, no action needed.');
+assert.ok(!r.signals.some(x=>x.id==='refund-overpay'));
+r=assess('This is a debt collector, pay your outstanding debt by gift card today or we will sue and garnish your wages');
+assert.ok(r.signals.some(x=>x.id==='debt-collection-threat'));
+r=assess('Your statement balance is due next week, pay in the app or by mail.');
+assert.ok(!r.signals.some(x=>x.id==='debt-collection-threat'));
+console.log('33/33 passed');
