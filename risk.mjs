@@ -17,6 +17,8 @@ const RULES = [
  {id:'toll-fine', w:30, re:/\b(unpaid|outstanding|overdue).{0,30}\b(toll|ticket|fine|dmv)\b|\b(toll|dmv).{0,40}\b(pay|payment|penalty|license).{0,30}\b(today|now|immediately|link)\b/i, label:'Unpaid toll/ticket/DMV fine pressure'},
  {id:'medicare-card', w:30, re:/\b(medicare|medicaid|health insurance).{0,50}(new card|card number|verify|confirm|update).{0,30}(number|details|information)?\b|\b(new medicare card)\b/i, label:'Medicare/health-card verification story'},
  {id:'job-deposit', w:30, re:/\b(job|position|task|training).{0,50}(deposit|equipment fee|pay upfront|starter kit)\b|\b(cash|deposit) (the )?(check|cheque).{0,40}(send|wire|return) (back|the rest)\b/i, label:'Job/task deposit or fake-check story'},
+ {id:'charity-pressure', w:30, re:/\b(charity|donation|relief fund|disaster relief).{0,60}(donate|give|pledge).{0,40}(today|now|immediately|gift card|wire|cash)\b|\b(donate|give).{0,30}(gift cards?|wire transfer|crypto)\b.{0,40}(charity|relief|victims)\b/i, label:'Charity/disaster-relief pressure to give now'},
+ {id:'advance-fee-loan', w:30, re:/\b(loan|credit line|financing).{0,50}(approved|guaranteed).{0,60}(upfront|advance|processing|insurance) fee\b|\bpay.{0,30}(upfront|advance|processing) fee.{0,50}(loan|release the funds|get approved)\b/i, label:'Advance-fee loan story'},
 ];
 function codeAskText(t){
   // Drop pure safety-warning clauses ("we will never ask for your code",
