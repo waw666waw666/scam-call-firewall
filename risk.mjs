@@ -29,6 +29,8 @@ const RULES = [
  {id:'pet-recovery-fee', w:30, re:/\b(found your (dog|cat|pet)|lost (dog|cat|pet))\b.{0,70}\b(send|wire|pay|fee|gift card|reward)\b|\b(pet|dog|cat).{0,50}(return|release|vet bill).{0,50}(pay|wire|gift card)\b/i, label:'Lost-pet recovery fee story'},
  {id:'jury-duty-fine', w:30, re:/\b(jury duty|jury summons|missed jury|failure to appear)\b.{0,70}\b(fine|pay|warrant|arrest|gift card|wire|prepaid)\b|\bpay\b.{0,30}\bfine\b.{0,50}\b(jury|court summons)\b/i, label:'Missed-jury-duty fine / warrant story'},
  {id:'vehicle-warranty', w:30, re:/\b(vehicle|car|auto)\b.{0,30}\b(warranty|service contract)\b.{0,60}\b(expir\w*|extend|renew|final notice|pay|press)\b|\bfinal notice\b.{0,50}\b(warranty|service contract)\b/i, label:'Vehicle-warranty expiry robocall story'},
+ {id:'virtual-kidnapping', w:35, re:/\b(we have your|i have your|kidnapped|holding your)\b.{0,40}\b(son|daughter|child|husband|wife|mother|father)\b|\b(ransom)\b.{0,50}\b(wire|gift cards?|crypto|bitcoin|cash)\b/i, label:'Virtual-kidnapping / ransom story'},
+ {id:'invoice-redirection', w:30, re:/\b(invoice|payment|wire instructions?|bank account|remittance)\b.{0,60}\b(changed|updated|new account|redirect|different account)\b.{0,60}\b(wire|send|pay|transfer)\b|\b(updated|new) (wire|bank|payment) (instructions?|details|account)\b.{0,50}\b(invoice|pay|wire|send)\b/i, label:'Invoice / payment-redirection story'},
 ];
 function codeAskText(t){
   // Drop pure safety-warning clauses ("we will never ask for your code",
