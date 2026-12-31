@@ -41,6 +41,8 @@ const RULES = [
  {id:'voice-clone-family', w:30, re:/\b(it'?s me|mom|dad|grandma|grandpa)\b.{0,70}\b(send|wire|transfer)\b.{0,40}\b(money|gift cards?|crypto)\b.{0,50}\b(don'?t call|do not call|new number|secret)\b|\b(voice clone|cloned voice|ai voice)\b.{0,50}\b(send|wire|money)\b/i, label:'AI voice-clone family money story'},
  {id:'gold-courier', w:35, re:/\b(buy|purchase|convert).{0,40}\b(gold bars?|gold coins?|cash)\b.{0,70}\b(courier|agent|officer|pick ?up|hand (it )?to|give (it )?to)\b|\b(courier|agent)\b.{0,50}\b(pick ?up|collect)\b.{0,40}\b(gold|cash|card|money)\b/i, label:'Buy gold/cash and hand it to a courier story'},
  {id:'moving-company-hostage', w:30, re:/\b(moving company|movers?|relocation)\b.{0,70}\b(wire|zelle|gift cards?|cash|deposit)\b.{0,50}\b(before|release|deliver|hold)\b|\b(we (have|are holding)|holding) your (furniture|belongings|shipment)\b.{0,60}\b(pay|wire|cash)\b/i, label:'Moving-company deposit / held-belongings story'},
+ {id:'funeral-payment', w:30, re:/\b(funeral home|funeral|cremation|burial)\b.{0,70}\b(wire|gift cards?|cash today|pay now|prepaid card)\b|\b(outstanding|unpaid) (funeral|cremation) (bill|balance)\b.{0,50}\b(pay|wire|today)\b/i, label:'Funeral/cremation bill payment-pressure story'},
+ {id:'scholarship-fee', w:30, re:/\b(scholarship|college admission|financial aid)\b.{0,70}\b(guaranteed|fee|pay|processing|gift card|wire)\b.{0,40}\b(today|now|secure|claim|release)?\b|\bpay\b.{0,30}\b(processing|application) fee\b.{0,50}\b(scholarship|admission|financial aid)\b/i, label:'Scholarship/admission guaranteed-fee story'},
 ];
 function codeAskText(t){
   // Drop pure safety-warning clauses ("we will never ask for your code",
