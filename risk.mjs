@@ -43,6 +43,8 @@ const RULES = [
  {id:'moving-company-hostage', w:30, re:/\b(moving company|movers?|relocation)\b.{0,70}\b(wire|zelle|gift cards?|cash|deposit)\b.{0,50}\b(before|release|deliver|hold)\b|\b(we (have|are holding)|holding) your (furniture|belongings|shipment)\b.{0,60}\b(pay|wire|cash)\b/i, label:'Moving-company deposit / held-belongings story'},
  {id:'funeral-payment', w:30, re:/\b(funeral home|funeral|cremation|burial)\b.{0,70}\b(wire|gift cards?|cash today|pay now|prepaid card)\b|\b(outstanding|unpaid) (funeral|cremation) (bill|balance)\b.{0,50}\b(pay|wire|today)\b/i, label:'Funeral/cremation bill payment-pressure story'},
  {id:'scholarship-fee', w:30, re:/\b(scholarship|college admission|financial aid)\b.{0,70}\b(guaranteed|fee|pay|processing|gift card|wire)\b.{0,40}\b(today|now|secure|claim|release)?\b|\bpay\b.{0,30}\b(processing|application) fee\b.{0,50}\b(scholarship|admission|financial aid)\b/i, label:'Scholarship/admission guaranteed-fee story'},
+ {id:'debt-settlement-fee', w:30, re:/\b(debt settlement|debt relief|credit card debt)\b.{0,70}\b(upfront|advance|enrollment|monthly) fee\b|\bpay\b.{0,30}\b(settlement|enrollment) fee\b.{0,50}\b(debt|creditors?)\b/i, label:'Debt-settlement upfront-fee story'},
+ {id:'travel-refund-fee', w:30, re:/\b(airline|flight|hotel|travel|booking)\b.{0,60}\b(refund|rebooking|change|voucher)\b.{0,60}\b(fee|pay|gift cards?|wire|card number)\b|\bpay\b.{0,30}\b(refund|rebooking|change) fee\b.{0,50}\b(airline|flight|hotel|booking)\b/i, label:'Fake airline/travel refund or rebooking-fee story'},
 ];
 function codeAskText(t){
   // Drop pure safety-warning clauses ("we will never ask for your code",
