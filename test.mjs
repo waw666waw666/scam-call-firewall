@@ -94,4 +94,12 @@ r=assess('Final notice: your vehicle warranty is expiring, press one to extend y
 assert.ok(r.signals.some(x=>x.id==='vehicle-warranty'));
 r=assess('Your car service appointment is confirmed for Friday morning at the dealer.');
 assert.ok(!r.signals.some(x=>x.id==='vehicle-warranty'));
-console.log('45/45 passed');
+r=assess('We have your daughter, wire the ransom by bitcoin and do not call the police');
+assert.ok(r.signals.some(x=>x.id==='virtual-kidnapping'));
+r=assess('Your daughter school pickup is at three, please bring photo ID to the office.');
+assert.ok(!r.signals.some(x=>x.id==='virtual-kidnapping'));
+r=assess('Our bank account for the invoice has changed, wire payment to the new account today');
+assert.ok(r.signals.some(x=>x.id==='invoice-redirection'));
+r=assess('Your invoice is ready in the portal, payment details are unchanged this month.');
+assert.ok(!r.signals.some(x=>x.id==='invoice-redirection'));
+console.log('49/49 passed');
