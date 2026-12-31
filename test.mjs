@@ -54,4 +54,12 @@ r=assess('Your loan is approved, pay the upfront processing fee to release the f
 assert.ok(r.signals.some(x=>x.id==='advance-fee-loan'));
 r=assess('Your loan statement is ready, no fee is due this month.');
 assert.ok(!r.signals.some(x=>x.id==='advance-fee-loan'));
-console.log('25/25 passed');
+r=assess('You won the sweepstakes prize, pay the tax fee by gift card to claim your prize');
+assert.ok(r.signals.some(x=>x.id==='prize-fee'));
+r=assess('Congratulations to our raffle winner, the prize can be picked up at the front desk.');
+assert.ok(!r.signals.some(x=>x.id==='prize-fee'));
+r=assess('Send the rental deposit by wire today to hold the apartment before you tour it');
+assert.ok(r.signals.some(x=>x.id==='rental-deposit'));
+r=assess('Your lease renewal is ready to sign in the resident portal this week.');
+assert.ok(!r.signals.some(x=>x.id==='rental-deposit'));
+console.log('29/29 passed');
