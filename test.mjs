@@ -102,4 +102,12 @@ r=assess('Our bank account for the invoice has changed, wire payment to the new 
 assert.ok(r.signals.some(x=>x.id==='invoice-redirection'));
 r=assess('Your invoice is ready in the portal, payment details are unchanged this month.');
 assert.ok(!r.signals.some(x=>x.id==='invoice-redirection'));
-console.log('49/49 passed');
+r=assess('Scan the QR code we sent to pay your parking fine today');
+assert.ok(r.signals.some(x=>x.id==='qr-code-payment'));
+r=assess('The museum QR code opens the exhibit guide on your phone.');
+assert.ok(!r.signals.some(x=>x.id==='qr-code-payment'));
+r=assess('Your EBT benefit card is locked, confirm your card number and PIN to replace it');
+assert.ok(r.signals.some(x=>x.id==='ebt-benefit-card'));
+r=assess('Your SNAP benefit balance and renewal date are in the official app.');
+assert.ok(!r.signals.some(x=>x.id==='ebt-benefit-card'));
+console.log('53/53 passed');
