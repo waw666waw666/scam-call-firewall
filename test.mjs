@@ -46,4 +46,12 @@ r=assess('You got the job, pay a deposit for the equipment fee before training')
 assert.ok(r.signals.some(x=>x.id==='job-deposit'));
 r=assess('Your interview for the position is on Monday, no fee is required.');
 assert.ok(!r.signals.some(x=>x.id==='job-deposit'));
-console.log('21/21 passed');
+r=assess('This is disaster relief charity, donate by gift card today to help victims');
+assert.ok(r.signals.some(x=>x.id==='charity-pressure'));
+r=assess('Thank you for your donation last month, your charity receipt is in your email.');
+assert.ok(!r.signals.some(x=>x.id==='charity-pressure'));
+r=assess('Your loan is approved, pay the upfront processing fee to release the funds');
+assert.ok(r.signals.some(x=>x.id==='advance-fee-loan'));
+r=assess('Your loan statement is ready, no fee is due this month.');
+assert.ok(!r.signals.some(x=>x.id==='advance-fee-loan'));
+console.log('25/25 passed');
