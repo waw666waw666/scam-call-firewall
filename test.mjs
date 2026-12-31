@@ -118,4 +118,12 @@ r=assess('We have a buyer for your timeshare resale, wire the upfront closing fe
 assert.ok(r.signals.some(x=>x.id==='timeshare-resale-fee'));
 r=assess('Your timeshare maintenance statement and reservation dates are in your account.');
 assert.ok(!r.signals.some(x=>x.id==='timeshare-resale-fee'));
-console.log('57/57 passed');
+r=assess('This is Geek Squad, your subscription renewed for 399 dollars, call this number for a refund');
+assert.ok(r.signals.some(x=>x.id==='fake-subscription-renewal'));
+r=assess('Your streaming subscription renews next month, manage it in your account settings.');
+assert.ok(!r.signals.some(x=>x.id==='fake-subscription-renewal'));
+r=assess('Our VIP trading mentor group will guide you, deposit on the platform to unlock withdrawals');
+assert.ok(r.signals.some(x=>x.id==='pig-butchering-mentor'));
+r=assess('Your brokerage withdrawal is complete and the funds are in your bank account.');
+assert.ok(!r.signals.some(x=>x.id==='pig-butchering-mentor'));
+console.log('61/61 passed');
