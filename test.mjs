@@ -176,4 +176,12 @@ r=assess('We can recover your Instagram account today, pay the unlock fee by gif
 assert.ok(r.signals.some(x=>x.id==='social-account-recovery-fee'));
 r=assess('Your Instagram login alert and security settings are in the app.');
 assert.ok(!r.signals.some(x=>x.id==='social-account-recovery-fee'));
-console.log('85/85 passed');
+r=assess('A process server will deliver legal documents today, pay the service fee by wire to stop the lawsuit');
+assert.ok(r.signals.some(x=>x.id==='legal-document-service-fee'));
+r=assess('Your court hearing date and case documents are in the county portal.');
+assert.ok(!r.signals.some(x=>x.id==='legal-document-service-fee'));
+r=assess('Your health insurance premium rebate is ready, pay the processing fee by gift card to claim it');
+assert.ok(r.signals.some(x=>x.id==='health-insurance-rebate-fee'));
+r=assess('Your health insurance card and open enrollment dates are in the member portal.');
+assert.ok(!r.signals.some(x=>x.id==='health-insurance-rebate-fee'));
+console.log('89/89 passed');
