@@ -192,4 +192,12 @@ r=assess('I have concert tickets for Saturday, wire a deposit by Zelle today to 
 assert.ok(r.signals.some(x=>x.id==='ticket-resale-deposit'));
 r=assess('Your concert ticket order confirmation and seat details are in your email.');
 assert.ok(!r.signals.some(x=>x.id==='ticket-resale-deposit'));
-console.log('93/93 passed');
+r=assess('This is payroll, update your direct deposit to a new bank account today using this link');
+assert.ok(r.signals.some(x=>x.id==='payroll-direct-deposit-change'));
+r=assess('Your payroll schedule and direct deposit confirmation are in the employee portal.');
+assert.ok(!r.signals.some(x=>x.id==='payroll-direct-deposit-change'));
+r=assess('Your home title is at risk of deed fraud, pay the monitoring fee by gift card today');
+assert.ok(r.signals.some(x=>x.id==='home-title-monitoring-fee'));
+r=assess('Your property tax statement and deed records are in the county portal.');
+assert.ok(!r.signals.some(x=>x.id==='home-title-monitoring-fee'));
+console.log('97/97 passed');
