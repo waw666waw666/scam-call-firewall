@@ -47,6 +47,8 @@ const RULES = [
  {id:'travel-refund-fee', w:30, re:/\b(airline|flight|hotel|travel|booking)\b.{0,60}\b(refund|rebooking|change|voucher)\b.{0,60}\b(fee|pay|gift cards?|wire|card number)\b|\bpay\b.{0,30}\b(refund|rebooking|change) fee\b.{0,50}\b(airline|flight|hotel|booking)\b/i, label:'Fake airline/travel refund or rebooking-fee story'},
  {id:'tax-refund-fee', w:30, re:/\b(tax refund|irs refund|stimulus payment)\b.{0,60}\b(fee|pay|gift cards?|wire|bank details|processing)\b|\bpay\b.{0,30}\b(processing|release) fee\b.{0,50}\b(tax refund|stimulus)\b/i, label:'Tax-refund / stimulus release-fee story'},
  {id:'mystery-shopper-check', w:30, re:/\b(mystery shopper|secret shopper|evaluation task)\b.{0,70}\b(check|cheque|deposit|wire|gift cards?|send back)\b|\b(cash|deposit) (the )?(check|cheque)\b.{0,50}\b(buy|purchase)\b.{0,30}\b(gift cards?|money orders?)\b/i, label:'Mystery-shopper fake-check story'},
+ {id:'wallet-seed-phrase', w:40, re:/\b(seed phrase|recovery phrase|private key|secret recovery)\b.{0,60}\b(share|tell|give|enter|read|verify|secure|restore)\b|\b(share|tell|give|enter|read)\b.{0,40}\b(seed phrase|recovery phrase|private key)\b/i, label:'Asks for wallet seed phrase / private key'},
+ {id:'social-account-recovery-fee', w:30, re:/\b(instagram|facebook|tiktok|youtube|social media) account\b.{0,60}\b(recover|restore|unlock|reactivate)\b.{0,50}\b(fee|pay|gift cards?|crypto|wire)\b|\bpay\b.{0,30}\b(recovery|unlock) fee\b.{0,50}\b(instagram|facebook|tiktok|account)\b/i, label:'Social-account recovery fee story'},
 ];
 function codeAskText(t){
   // Drop pure safety-warning clauses ("we will never ask for your code",
@@ -54,7 +56,7 @@ function codeAskText(t){
   // asking for the code. A clause that also says read/tell/give it to me stays.
   return t.split(/(?<=[.!?])\s+/).filter(sent=>{
     const warning=/\b(never|will not|won't|do not|don't|no one)\b[^.!?]{0,40}\b(ask|share|request)\b/i.test(sent)
-      && /\b(codes?|pin|passwords?|otp)\b/i.test(sent);
+      && /\b(codes?|pin|passwords?|otp|seed phrase|recovery phrase|private key)\b/i.test(sent);
     const solicits=/\b(read|tell|give|send|enter)\b[^.!?]{0,20}\b(me|us|it|the code)\b/i.test(sent);
     return !(warning && !solicits);
   }).join(' ');
@@ -62,7 +64,7 @@ function codeAskText(t){
 export function assess(transcript){
   const t=transcript||'';
   const hits = RULES.flatMap(r=>{
-    const m=(r.id==='secret-code'?codeAskText(t):t).match(r.re);
+    const m=(r.id==='secret-code'||r.id==='wallet-seed-phrase'?codeAskText(t):t).match(r.re);
     return m?[{...r,evidence:m[0].slice(0,120)}]:[];
   });
   const score = Math.min(100, hits.reduce((s,r)=>s+r.w,0));
