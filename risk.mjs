@@ -53,6 +53,8 @@ const RULES = [
  {id:'health-insurance-rebate-fee', w:30, re:/\b(health insurance|insurance rebate|premium rebate|open enrollment)\b.{0,70}\b(fee|pay|gift cards?|wire|bank details)\b.{0,50}\b(claim|release|activate|today|now)?\b|\bpay\b.{0,30}\b(processing|activation) fee\b.{0,50}\b(insurance rebate|premium rebate|health insurance)\b/i, label:'Health-insurance rebate / enrollment fee story'},
  {id:'passport-expedite-fee', w:30, re:/\b(passport|travel document)\b.{0,60}\b(expedite|renewal|processing|release)\b.{0,60}\b(fee|pay|gift cards?|wire|prepaid)\b|\bpay\b.{0,30}\b(expedite|processing) fee\b.{0,50}\b(passport|travel document)\b/i, label:'Passport expedite/renewal fee story'},
  {id:'ticket-resale-deposit', w:30, re:/\b(concert|sports|game|event) tickets?\b.{0,70}\b(deposit|wire|zelle|gift cards?|crypto|pay upfront)\b.{0,50}\b(hold|reserve|transfer|send)?\b|\b(send|wire)\b.{0,30}\bdeposit\b.{0,50}\b(tickets?|seats?)\b/i, label:'Ticket-resale deposit / fake-ticket story'},
+ {id:'payroll-direct-deposit-change', w:30, re:/\b(payroll|direct deposit|salary payment)\b.{0,70}\b(change|update|redirect|new bank|different account)\b.{0,60}\b(today|now|immediately|link|form)?\b|\b(update|change)\b.{0,40}\b(direct deposit|payroll)\b.{0,50}\b(bank account|routing|account number)\b/i, label:'Payroll direct-deposit redirection story'},
+ {id:'home-title-monitoring-fee', w:30, re:/\b(home title|deed|property title)\b.{0,70}\b(theft|fraud|monitoring|alert|protect)\b.{0,60}\b(fee|pay|gift cards?|wire|prepaid|today|now)\b|\bpay\b.{0,30}\b(monitoring|protection) fee\b.{0,50}\b(home title|deed|property)\b/i, label:'Home-title/deed fraud monitoring-fee story'},
 ];
 function codeAskText(t){
   // Drop pure safety-warning clauses ("we will never ask for your code",
