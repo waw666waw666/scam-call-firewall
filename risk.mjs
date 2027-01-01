@@ -45,6 +45,8 @@ const RULES = [
  {id:'scholarship-fee', w:30, re:/\b(scholarship|college admission|financial aid)\b.{0,70}\b(guaranteed|fee|pay|processing|gift card|wire)\b.{0,40}\b(today|now|secure|claim|release)?\b|\bpay\b.{0,30}\b(processing|application) fee\b.{0,50}\b(scholarship|admission|financial aid)\b/i, label:'Scholarship/admission guaranteed-fee story'},
  {id:'debt-settlement-fee', w:30, re:/\b(debt settlement|debt relief|credit card debt)\b.{0,70}\b(upfront|advance|enrollment|monthly) fee\b|\bpay\b.{0,30}\b(settlement|enrollment) fee\b.{0,50}\b(debt|creditors?)\b/i, label:'Debt-settlement upfront-fee story'},
  {id:'travel-refund-fee', w:30, re:/\b(airline|flight|hotel|travel|booking)\b.{0,60}\b(refund|rebooking|change|voucher)\b.{0,60}\b(fee|pay|gift cards?|wire|card number)\b|\bpay\b.{0,30}\b(refund|rebooking|change) fee\b.{0,50}\b(airline|flight|hotel|booking)\b/i, label:'Fake airline/travel refund or rebooking-fee story'},
+ {id:'tax-refund-fee', w:30, re:/\b(tax refund|irs refund|stimulus payment)\b.{0,60}\b(fee|pay|gift cards?|wire|bank details|processing)\b|\bpay\b.{0,30}\b(processing|release) fee\b.{0,50}\b(tax refund|stimulus)\b/i, label:'Tax-refund / stimulus release-fee story'},
+ {id:'mystery-shopper-check', w:30, re:/\b(mystery shopper|secret shopper|evaluation task)\b.{0,70}\b(check|cheque|deposit|wire|gift cards?|send back)\b|\b(cash|deposit) (the )?(check|cheque)\b.{0,50}\b(buy|purchase)\b.{0,30}\b(gift cards?|money orders?)\b/i, label:'Mystery-shopper fake-check story'},
 ];
 function codeAskText(t){
   // Drop pure safety-warning clauses ("we will never ask for your code",
