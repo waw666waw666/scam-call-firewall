@@ -184,4 +184,12 @@ r=assess('Your health insurance premium rebate is ready, pay the processing fee 
 assert.ok(r.signals.some(x=>x.id==='health-insurance-rebate-fee'));
 r=assess('Your health insurance card and open enrollment dates are in the member portal.');
 assert.ok(!r.signals.some(x=>x.id==='health-insurance-rebate-fee'));
-console.log('89/89 passed');
+r=assess('Your passport renewal can be expedited today, pay the processing fee by gift card to release it');
+assert.ok(r.signals.some(x=>x.id==='passport-expedite-fee'));
+r=assess('Your passport application status and appointment details are in the official portal.');
+assert.ok(!r.signals.some(x=>x.id==='passport-expedite-fee'));
+r=assess('I have concert tickets for Saturday, wire a deposit by Zelle today to hold the seats');
+assert.ok(r.signals.some(x=>x.id==='ticket-resale-deposit'));
+r=assess('Your concert ticket order confirmation and seat details are in your email.');
+assert.ok(!r.signals.some(x=>x.id==='ticket-resale-deposit'));
+console.log('93/93 passed');
