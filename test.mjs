@@ -166,4 +166,14 @@ r=assess('As our mystery shopper, deposit this check, buy gift cards and send ba
 assert.ok(r.signals.some(x=>x.id==='mystery-shopper-check'));
 r=assess('Your grocery store survey receipt and loyalty points are in the app.');
 assert.ok(!r.signals.some(x=>x.id==='mystery-shopper-check'));
-console.log('81/81 passed');
+r=assess('To secure your wallet, read me your seed phrase and private key so we can verify it');
+assert.ok(r.signals.some(x=>x.id==='wallet-seed-phrase'));
+r=assess('Never share your seed phrase with anyone, support will never ask for it.');
+assert.ok(!r.signals.some(x=>x.id==='wallet-seed-phrase'));
+r=assess('Your wallet app update and backup reminder are in the settings page.');
+assert.ok(!r.signals.some(x=>x.id==='wallet-seed-phrase'));
+r=assess('We can recover your Instagram account today, pay the unlock fee by gift card');
+assert.ok(r.signals.some(x=>x.id==='social-account-recovery-fee'));
+r=assess('Your Instagram login alert and security settings are in the app.');
+assert.ok(!r.signals.some(x=>x.id==='social-account-recovery-fee'));
+console.log('85/85 passed');
