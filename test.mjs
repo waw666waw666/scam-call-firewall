@@ -158,4 +158,12 @@ r=assess('This is the airline, pay a rebooking fee by gift card to refund your c
 assert.ok(r.signals.some(x=>x.id==='travel-refund-fee'));
 r=assess('Your flight itinerary and hotel booking confirmation are in your email.');
 assert.ok(!r.signals.some(x=>x.id==='travel-refund-fee'));
-console.log('77/77 passed');
+r=assess('Your tax refund is ready, pay the processing fee by gift card to release it today');
+assert.ok(r.signals.some(x=>x.id==='tax-refund-fee'));
+r=assess('Your tax return was accepted and any refund will arrive by direct deposit.');
+assert.ok(!r.signals.some(x=>x.id==='tax-refund-fee'));
+r=assess('As our mystery shopper, deposit this check, buy gift cards and send back the codes');
+assert.ok(r.signals.some(x=>x.id==='mystery-shopper-check'));
+r=assess('Your grocery store survey receipt and loyalty points are in the app.');
+assert.ok(!r.signals.some(x=>x.id==='mystery-shopper-check'));
+console.log('81/81 passed');
